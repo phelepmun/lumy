@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | LUMY</title>
+<meta name="description" content="Your LUMY account — wishlist, order tracking and early access to new collections.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEE6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-solid-header="true">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app-header"></div>
+
+<main id="main">
+  <section class="pagebanner">
+    <div class="wrap"><span class="eyebrow">My Account</span><h1>Welcome to LUMY</h1><p>Sign in to track orders, save your favourites and get early access to new drops.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(1.5rem,4vw,3rem);align-items:start">
+      <div class="fs" style="border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;background:var(--ivory)">
+        <h2 class="section-title" style="font-size:1.7rem;margin-bottom:1rem">Sign in</h2>
+        <form id="signin" style="display:grid;gap:.9rem" novalidate>
+          <input type="email" placeholder="Emel" required autocomplete="email" style="padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:#fff">
+          <input type="password" placeholder="Kata laluan" required autocomplete="current-password" style="padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:#fff">
+          <button class="btn btn--primary btn--lg" type="submit">Sign in</button>
+        </form>
+        <p class="muted" style="font-size:.8rem;margin-top:1rem"><em>Accounts aren't connected in this demo. Please don't enter a real password.</em></p>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="font-size:1.7rem;margin-bottom:1rem">Track an order</h2>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem">
+          <input id="track" placeholder="Order number e.g. LUMY123456" style="flex:1;min-width:220px;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:100px;background:#fff">
+          <button class="btn btn--ghost btn--lg" id="trackBtn">Track</button>
+        </div>
+        <div id="trackMsg" class="muted" style="margin-top:-2rem;margin-bottom:2rem"></div>
+
+        <h2 class="section-title" style="font-size:1.7rem;margin-bottom:1rem">Your Wishlist</h2>
+        <div class="prod-grid" id="wishGrid"></div>
+        <p id="wishEmpty" class="muted" hidden>No saved pieces yet. <a class="link-underline" href="shop.html">Explore LUMY</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+LUMY.ready(function(){
+  const D = LUMY;
+  D.mountChrome("");
+  document.getElementById("signin").addEventListener("submit", e=>{ e.preventDefault(); D.toast("Demo only — accounts not connected."); });
+  document.getElementById("trackBtn").onclick = ()=>{
+    const v = document.getElementById("track").value.trim();
+    document.getElementById("trackMsg").innerHTML = v ? `Order <b>${v}</b>: illustrative status — <b>Preparing your parcel</b>. (Demo: tracking not connected.)` : "Enter an order number to track.";
+  };
+  const wish = JSON.parse(localStorage.getItem("lumy_wish")||"[]").map(id=>D.PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+  if (wish.length) document.getElementById("wishGrid").innerHTML = wish.map(D.card).join("");
+  else { document.getElementById("wishGrid").hidden = true; document.getElementById("wishEmpty").hidden = false; }
+  D.initReveal();
+});
+</script>
+</body>
+</html>

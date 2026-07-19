@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop All — Premium Tudung & Scarves | LUMY</title>
+<meta name="description" content="Shop LUMY's full collection of premium bawal, shawl and instant tudung. Filter by fabric, colour, opacity and occasion. Designed in Kemaman, delivered Malaysia-wide.">
+<link rel="canonical" href="https://www.lumy.com.my/shop.html">
+<meta property="og:title" content="Shop LUMY — Premium Tudung & Scarves">
+<meta property="og:description" content="Premium bawal, shawl and instant tudung designed in Kemaman. Filter by fabric, colour and occasion.">
+<meta property="og:image" content="assets/og-lumy.svg">
+<meta name="theme-color" content="#EEE6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-solid-header="true">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app-header"></div>
+
+<main id="main">
+  <section class="pagebanner">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb">Shop All</span></nav>
+      <span class="eyebrow">The LUMY Collection</span>
+      <h1 id="pageTitle">All Pieces</h1>
+      <p id="pageIntro">Premium tudung crafted for graceful shaping and all-day comfort — each piece designed in Kemaman.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2.5rem">
+    <div class="wrap">
+      <div class="shop">
+        <aside class="filters" id="filters" aria-label="Product filters"></aside>
+        <div>
+          <div class="shop__bar">
+            <span class="shop__count" id="count"></span>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <button class="btn btn--ghost filter-toggle" id="filterToggle" style="padding:.6rem 1.1rem;font-size:.82rem">Filters</button>
+              <label class="sr-only" for="sort">Sort by</label>
+              <select class="select" id="sort">
+                <option value="featured">Featured</option>
+                <option value="new">Newest</option>
+                <option value="best">Bestselling</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="prod-grid" id="grid"></div>
+          <div id="empty" class="drawer__empty" hidden style="grid-column:1/-1">
+            <p>No pieces match these filters.</p>
+            <button class="btn btn--ghost" id="clearFilters" style="margin-top:1rem">Clear filters</button>
+          </div>
+          <div class="load-more-wrap"><button class="btn btn--ghost btn--lg" id="loadMore" hidden>Load more</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile filter bottom sheet -->
+<div class="overlay" id="fOverlay"></div>
+<aside class="drawer" id="filterSheet" style="border-radius:24px 24px 0 0;top:auto;bottom:0;right:0;left:0;width:auto;height:82dvh;transform:translateY(100%)" aria-label="Filters" aria-hidden="true">
+  <div class="drawer__head"><h3>Filters</h3><button class="icon-btn" id="fClose" aria-label="Close">✕</button></div>
+  <div class="drawer__body" id="filtersMobile"></div>
+  <div class="drawer__foot"><button class="btn btn--primary btn--block btn--lg" id="fApply">Show results</button></div>
+</aside>
+
+<div id="app-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+LUMY.ready(function () {
+  const D = LUMY, I = D.I;
+  D.mountChrome("Collections");
+
+  const params = new URLSearchParams(location.search);
+  const PAGE = 8;
+  let shown = PAGE;
+
+  // Filter definitions derived from data
+  const uniq = (key) => [...new Set(D.PRODUCTS.flatMap(p => Array.isArray(p[key]) ? p[key] : [p[key]]))];
+  const FILTERS = [
+    { key: "category", label: "Style", opts: uniq("category") },
+    { key: "material", label: "Material", opts: uniq("material") },
+    { key: "colours", label: "Colour", opts: uniq("colours") },
+    { key: "pattern", label: "Plain or Printed", opts: uniq("pattern") },
+    { key: "opacity", label: "Opacity", opts: uniq("opacity") },
+    { key: "occasion", label: "Occasion", opts: uniq("occasion") },
+    { key: "price", label: "Price", opts: ["Under RM100","RM100–RM130","Above RM130"] },
+    { key: "avail", label: "Availability", opts: ["In Stock","Limited"] },
+  ];
+
+  const state = { filters: {}, sort: params.get("sort") || "featured" };
+  FILTERS.forEach(f => state.filters[f.key] = new Set());
+
+  // Seed from URL
+  if (params.get("cat")) { state.filters.category.add(params.get("cat")); }
+  if (params.get("occasion")) { state.filters.occasion.add(params.get("occasion")); }
+  const collection = params.get("collection");
+  document.getElementById("sort").value = state.sort;
+
+  // Title
+  let title = "All Pieces", intro = document.getElementById("pageIntro").textContent, crumb = "Shop All";
+  if (params.get("cat")) { title = params.get("cat"); crumb = title; intro = `Premium ${title.toLowerCase()} designed in Kemaman for graceful shaping and lasting comfort.`; }
+  else if (params.get("occasion")) { title = params.get("occasion"); crumb = title; }
+  else if (collection === "kemaman") { title = "The Kemaman Edit"; crumb = title; intro = "Quiet shades and effortless drapes inspired by the warmth of our coastal home."; }
+  else if (params.get("sort") === "best") { title = "Bestsellers"; crumb = title; intro = "Loved by LUMY women — the pieces they reach for first."; }
+  else if (params.get("sort") === "new") { title = "New Arrivals"; crumb = title; intro = "The latest additions to the LUMY collection."; }
+  document.getElementById("pageTitle").textContent = title;
+  document.getElementById("pageIntro").textContent = intro;
+  document.getElementById("crumb").textContent = crumb;
+  document.title = title + " — LUMY";
+
+  function filtersHTML() {
+    return FILTERS.map(f => `<details class="filter-group" open>
+      <summary>${f.label} ${I.chevron}</summary>
+      <div class="filter-opts">
+        ${f.opts.map((o,i) => {
+          const id = `f-${f.key}-${i}`;
+          const checked = state.filters[f.key].has(o) ? "checked" : "";
+          return `<span class="filter-opt"><input type="checkbox" id="${id}" data-fkey="${f.key}" value="${o}" ${checked}><label for="${id}">${o}</label></span>`;
+        }).join("")}
+      </div>
+    </details>`).join("");
+  }
+
+  function matchPrice(p, band) {
+    if (band === "Under RM100") return p.price < 100;
+    if (band === "RM100–RM130") return p.price >= 100 && p.price <= 130;
+    if (band === "Above RM130") return p.price > 130;
+    return true;
+  }
+  function matchAvail(p, a) {
+    if (a === "In Stock") return p.stock > 0;
+    if (a === "Limited") return p.badge === "Limited" || p.stock <= 10;
+    return true;
+  }
+
+  function apply() {
+    let list = D.PRODUCTS.filter(p => {
+      for (const f of FILTERS) {
+        const sel = state.filters[f.key]; if (!sel.size) continue;
+        if (f.key === "price") { if (![...sel].some(b => matchPrice(p, b))) return false; continue; }
+        if (f.key === "avail") { if (![...sel].some(a => matchAvail(p, a))) return false; continue; }
+        const vals = Array.isArray(p[f.key]) ? p[f.key] : [p[f.key]];
+        if (![...sel].some(s => vals.includes(s))) return false;
+      }
+      if (collection === "kemaman") return true;
+      return true;
+    });
+    const s = state.sort;
+    const byBadge = (b) => list.filter(p => p.badge === b);
+    if (s === "price-asc") list.sort((a,b)=>a.price-b.price);
+    else if (s === "price-desc") list.sort((a,b)=>b.price-a.price);
+    else if (s === "rating") list.sort((a,b)=>b.rating-a.rating);
+    else if (s === "best") list.sort((a,b)=>b.reviews-a.reviews);
+    else if (s === "new") list.sort((a,b)=> (b.badge==="New") - (a.badge==="New"));
+    render(list);
+  }
+
+  function render(list) {
+    const grid = document.getElementById("grid"), empty = document.getElementById("empty"), lm = document.getElementById("loadMore");
+    document.getElementById("count").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
+    if (!list.length) { grid.innerHTML = ""; empty.hidden = false; lm.hidden = true; return; }
+    empty.hidden = true;
+    grid.innerHTML = list.slice(0, shown).map(D.card).join("");
+    lm.hidden = list.length <= shown;
+    lm._list = list;
+    D.initReveal();
+  }
+
+  document.getElementById("filters").innerHTML = filtersHTML();
+  document.getElementById("filtersMobile").innerHTML = filtersHTML();
+
+  document.addEventListener("change", (e) => {
+    const cb = e.target.closest("[data-fkey]"); if (!cb) return;
+    const set = state.filters[cb.dataset.fkey];
+    cb.checked ? set.add(cb.value) : set.delete(cb.value);
+    // sync both desktop + mobile copies
+    document.querySelectorAll(`[data-fkey="${cb.dataset.fkey}"][value="${CSS.escape(cb.value)}"]`).forEach(x => x.checked = cb.checked);
+    shown = PAGE; apply();
+  });
+  document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; shown = PAGE; apply(); });
+  document.getElementById("loadMore").addEventListener("click", function(){ shown += PAGE; render(this._list); });
+  document.getElementById("clearFilters").addEventListener("click", () => {
+    FILTERS.forEach(f => state.filters[f.key].clear());
+    document.querySelectorAll("[data-fkey]").forEach(x => x.checked = false);
+    shown = PAGE; apply();
+  });
+
+  // Mobile filter sheet
+  const fOverlay = document.getElementById("fOverlay"), sheet = document.getElementById("filterSheet");
+  const openSheet = () => { fOverlay.classList.add("open"); sheet.classList.add("open"); sheet.style.transform="translateY(0)"; sheet.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; };
+  const closeSheet = () => { fOverlay.classList.remove("open"); sheet.style.transform="translateY(100%)"; sheet.setAttribute("aria-hidden","true"); document.body.style.overflow=""; };
+  document.getElementById("filterToggle").onclick = openSheet;
+  document.getElementById("fClose").onclick = closeSheet;
+  document.getElementById("fApply").onclick = closeSheet;
+  fOverlay.onclick = closeSheet;
+
+  apply();
+});
+</script>
+</body>
+</html>

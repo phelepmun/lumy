@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMY</title>
+<meta name="description" content="A premium LUMY tudung, designed in Kemaman for graceful shaping and all-day comfort.">
+<meta property="og:type" content="product">
+<meta property="og:image" content="assets/og-lumy.svg">
+<meta name="theme-color" content="#EEE6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-solid-header="true">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app-header"></div>
+<main id="main" class="wrap"><div id="pdp"></div></main>
+<div id="app-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+LUMY.ready(function () {
+  const D = LUMY, I = D.I, CFG = D.CONFIG;
+  D.mountChrome("");
+  const money = (n) => CFG.currency + Number(n).toFixed(0);
+  const swatchHex = (c) => D.COLOURS[c] || "#B39F8C";
+  const id = new URLSearchParams(location.search).get("id");
+  const p = D.PRODUCTS.find(x => x.id === id) || D.PRODUCTS[0];
+
+  document.title = `${p.name} — ${money(p.price)} | LUMY`;
+  document.querySelector('meta[name=description]').setAttribute("content", p.lede);
+
+  // JSON-LD product structured data
+  const ld = {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.lede,"brand":{"@type":"Brand","name":"LUMY"},"category":p.category,"offers":{"@type":"Offer","price":p.price,"priceCurrency":"MYR","availability":p.stock>0?"https://schema.org/InStock":"https://schema.org/OutOfStock"},"aggregateRating":{"@type":"AggregateRating","ratingValue":p.rating,"reviewCount":p.reviews}};
+  const s = document.createElement("script"); s.type="application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+
+  let sel = { colour: p.colours[0], size: p.sizes[0], qty: 1, view: 0 };
+  // Every view is a real image or an honest colour reference — no empty placeholders.
+  const views = ["Model", "Fabric", "Colour"];
+  const imgs = p.images || [];
+  const fabricImg = `assets/fabrics/${p.material.toLowerCase()}.jpg`;
+  // Solid tile of the currently selected colourway (an honest reference, not a re-coloured photo).
+  const colourTile = (thumb = false) => `<div class="ph ph--colour" style="--c1:${swatchHex(sel.colour)};--c2:${swatchHex(sel.colour)}" role="img" aria-label="${sel.colour} colour reference">
+    ${thumb ? "" : `<span class="ph__label">${sel.colour}</span><span class="ph__mark">Colour reference</span>`}</div>`;
+  const media = (i, thumb = false) => {
+    if (i === 2) return colourTile(thumb);
+    const src = i === 1 ? fabricImg : imgs[0];
+    const label = thumb ? "" : (i === 1 ? `${p.name} — ${p.material} fabric detail` : p.name);
+    return src ? D.pimg(src, label) : D.ph(p.grad, thumb ? "" : p.name, "", !thumb);
+  };
+
+  const lowStock = p.stock > 0 && p.stock <= 10;
+  const badge = p.badge ? `<span class="badge badge--${p.badge.toLowerCase()}">${p.badge}</span>` : "";
+
+  const acc = [
+    ["Product Details", `<p>${p.details}</p>`],
+    ["Fabric & Opacity", `<p>${p.fabricNotes}</p>`],
+    ["Measurements", `<table>${p.measurements.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`],
+    ["Styling Notes", `<p>${p.styling}</p>`],
+    ["Care Guide", `<p>${p.care}</p>`],
+    ["Delivery & Returns", `<p>Malaysia-wide delivery, 2–5 working days. Complimentary shipping on orders above ${money(CFG.freeShipThreshold)}. Easy returns within 7 days on unworn pieces with tags. <a class="link-underline" href="story.html#delivery">Full policy</a></p>`],
+  ];
+
+  document.getElementById("pdp").innerHTML = `
+  <nav class="breadcrumb" style="padding-top:1.2rem" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.category}">${p.category}</a> / <span>${p.name}</span></nav>
+  <div class="pdp">
+    <div class="gallery">
+      <div class="gallery__main" id="galMain">
+        ${media(0)}
+        <div class="gallery__zoomhint">${I.zoom} Hover to zoom</div>
+      </div>
+      <div class="gallery__thumbs" id="thumbs">
+        ${views.map((v,i)=>`<button data-view="${i}" aria-current="${i===0}" aria-label="${v} view">${media(i, true)}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="pdp__info">
+      <div style="display:flex;gap:.5rem;margin-bottom:.6rem">${badge}</div>
+      <h1>${p.name}</h1>
+      <div class="pdp__meta">
+        <span class="pdp__price">${money(p.price)}</span>
+        <a class="pdp__rating" href="#reviews">${I.star} ${p.rating.toFixed(1)} · ${p.reviews} reviews</a>
+      </div>
+      <p class="pdp__lede">${p.lede}</p>
+
+      <div class="pdp__block">
+        <label>Colour — <span class="colour-name" id="colourName">${sel.colour}</span></label>
+        <div class="swatch-row" id="swatches">
+          ${p.colours.map((c,i)=>`<button class="swatch-lg" data-colour="${c}" style="background:${swatchHex(c)}" aria-pressed="${i===0}" aria-label="${c}" title="${c}"></button>`).join("")}
+        </div>
+      </div>
+
+      <div class="pdp__block">
+        <label>${p.category === "Instant" ? "Size" : "Cutting"}</label>
+        <div class="size-row" id="sizes">
+          ${p.sizes.map((s,i)=>`<button class="size-btn" data-size="${s}" aria-pressed="${i===0}">${s}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="stock-line ${lowStock?"low":""}">
+        <span class="stock-dot"></span>
+        <span>${p.stock>0 ? (lowStock ? `Only ${p.stock} left — nearly gone` : "In stock, ready to ship") : "Currently out of stock"}</span>
+      </div>
+
+      <div class="pdp__buy">
+        <div class="pdp__buy-row">
+          <div class="qty"><button id="qMinus" aria-label="Decrease quantity">–</button><span id="qVal">1</span><button id="qPlus" aria-label="Increase quantity">+</button></div>
+          <button class="btn btn--primary btn--lg" id="addBtn">Add to Bag</button>
+        </div>
+        <button class="btn btn--ghost btn--lg btn--block" id="buyNow">Buy Now</button>
+        <div class="pdp__buy-row">
+          <a class="btn btn--wa btn--block" id="waBtn" target="_blank" rel="noopener">${I.wa} WhatsApp enquiry</a>
+          <button class="btn btn--ghost" id="wishBtn" aria-label="Add to wishlist" style="flex:0 0 auto">${I.heart}</button>
+        </div>
+      </div>
+
+      <div class="deliv-summary">
+        <div>${I.truck}<b>Expected delivery</b><span>2–5 working days, Malaysia-wide</span></div>
+        <div>${I.refresh}<b>Easy returns</b><span>7 days on unworn pieces</span></div>
+      </div>
+
+      <div class="love-list">
+        <h3>Why You'll Love It</h3>
+        <ul>${p.love.map(l=>`<li>${I.check} ${l}</li>`).join("")}</ul>
+      </div>
+
+      <div class="accordions">
+        ${acc.map(([t,b],i)=>`<details class="accordion" ${i===0?"open":""}><summary>${t} ${I.plus}</summary><div class="accordion__body">${b}</div></details>`).join("")}
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete the look / similar -->
+  <section class="section" style="padding-block:3.5rem">
+    <div class="section-head"><span class="eyebrow">Complete the Look</span><h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.6rem)">Pairs beautifully with</h2></div>
+    <div class="prod-grid" id="related"></div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews" style="padding-top:0">
+    <div class="section-head"><span class="eyebrow">Customer Reviews</span><h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.6rem)">${p.rating.toFixed(1)} out of 5 · ${p.reviews} reviews</h2>
+    <p class="section-sub" style="color:var(--cocoa)"><em>Sample reviews shown for demonstration — real customer reviews will appear here at launch.</em></p></div>
+    <div id="reviewList" style="max-width:720px"></div>
+  </section>
+
+  <!-- Recently viewed -->
+  <section class="section" style="padding-top:0" id="recentSection" hidden>
+    <div class="section-head"><span class="eyebrow">Recently Viewed</span></div>
+    <div class="prod-grid" id="recent"></div>
+  </section>
+  `;
+
+  // Gallery
+  const galMain = document.getElementById("galMain");
+  function setView(i){ sel.view=i; galMain.querySelector(".ph").outerHTML = media(i);
+    document.querySelectorAll("#thumbs button").forEach((b,bi)=>b.setAttribute("aria-current", bi===i)); }
+  document.getElementById("thumbs").addEventListener("click", e => { const b=e.target.closest("[data-view]"); if(b) setView(+b.dataset.view); });
+  // Hover zoom (desktop)
+  galMain.addEventListener("mousemove", e => { const ph=galMain.querySelector(".ph"); const r=galMain.getBoundingClientRect();
+    ph.style.transformOrigin = `${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; ph.style.transform="scale(1.9)"; ph.style.transition="transform .1s"; });
+  galMain.addEventListener("mouseleave", () => { const ph=galMain.querySelector(".ph"); ph.style.transform="scale(1)"; });
+
+  // Colour + size
+  const colourThumb = document.querySelector('#thumbs [data-view="2"]');
+  document.getElementById("swatches").addEventListener("click", e => { const b=e.target.closest("[data-colour]"); if(!b) return;
+    sel.colour=b.dataset.colour; document.getElementById("colourName").textContent=sel.colour;
+    document.querySelectorAll("#swatches [data-colour]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    colourThumb.innerHTML = media(2, true); setView(2); updateWa(); });
+  document.getElementById("sizes").addEventListener("click", e => { const b=e.target.closest("[data-size]"); if(!b) return;
+    sel.size=b.dataset.size; document.querySelectorAll("#sizes [data-size]").forEach(x=>x.setAttribute("aria-pressed", x===b)); });
+
+  // Qty
+  const qVal=document.getElementById("qVal");
+  document.getElementById("qPlus").onclick=()=>{sel.qty++;qVal.textContent=sel.qty;};
+  document.getElementById("qMinus").onclick=()=>{if(sel.qty>1){sel.qty--;qVal.textContent=sel.qty;}};
+
+  // Actions
+  document.getElementById("addBtn").onclick=()=>D.cart.add(p.id, sel.colour, sel.size, sel.qty);
+  document.getElementById("buyNow").onclick=()=>{ D.cart.add(p.id, sel.colour, sel.size, sel.qty); location.href="checkout.html"; };
+  function updateWa(){ document.getElementById("waBtn").href = D.waProduct(p, sel.colour); }
+  updateWa();
+  const wishBtn=document.getElementById("wishBtn");
+  const syncWish=()=>{ const on=D.cart && JSON.parse(localStorage.getItem("lumy_wish")||"[]").includes(p.id); wishBtn.style.color=on?"var(--rose)":""; wishBtn.querySelector("svg").style.fill=on?"var(--rose)":"none"; };
+  wishBtn.onclick=()=>{ D.toggleWish(p.id); syncWish(); }; syncWish();
+
+  // Sticky mobile bar
+  document.body.insertAdjacentHTML("beforeend", `<div class="sticky-buy" id="stickyBuy"><b>${money(p.price)}</b><button class="btn btn--primary" id="stickyAdd">Add to Bag</button></div>`);
+  const sticky=document.getElementById("stickyBuy");
+  document.getElementById("stickyAdd").onclick=()=>D.cart.add(p.id, sel.colour, sel.size, sel.qty);
+  const io=new IntersectionObserver(([e])=>sticky.classList.toggle("show", !e.isIntersecting), {threshold:0});
+  io.observe(document.getElementById("addBtn"));
+
+  // Related (same category or complementary)
+  const related = D.PRODUCTS.filter(x=>x.id!==p.id).sort((a,b)=> (a.category===p.category?-1:0) - (b.category===p.category?-1:0)).slice(0,4);
+  document.getElementById("related").innerHTML = related.map(D.card).join("");
+
+  // Reviews
+  document.getElementById("reviewList").innerHTML = D.REVIEWS.map(r=>`<div class="review">
+    <div class="review__head"><div class="review__avatar">${r.initial}</div>
+    <div><b>${r.name}</b><div class="review__stars">${Array.from({length:5},(_,i)=>`<span style="color:${i<r.rating?'var(--champagne)':'var(--line)'}">${I.star}</span>`).join("")}</div></div>
+    <time style="margin-left:auto">${r.date}</time></div>
+    <b>${r.title}</b><p class="muted" style="margin-top:.2rem">${r.body}</p></div>`).join("");
+
+  // Recently viewed
+  let recent = JSON.parse(localStorage.getItem("lumy_recent")||"[]").filter(x=>x!==p.id);
+  if (recent.length) {
+    document.getElementById("recentSection").hidden=false;
+    document.getElementById("recent").innerHTML = recent.map(rid=>D.PRODUCTS.find(x=>x.id===rid)).filter(Boolean).slice(0,4).map(D.card).join("");
+  }
+  recent.unshift(p.id); localStorage.setItem("lumy_recent", JSON.stringify([...new Set(recent)].slice(0,8)));
+
+  D.initReveal();
+});
+</script>
+</body>
+</html>

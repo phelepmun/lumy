@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LUMY Story — Born in Kemaman | Fabric Guide, Care, Delivery & FAQs</title>
+<meta name="description" content="The LUMY story, fabric guide, product care, delivery & returns, and FAQs. Premium tudung designed in Kemaman, Terengganu for graceful shaping and lasting comfort.">
+<link rel="canonical" href="https://www.lumy.com.my/story.html">
+<meta property="og:title" content="The LUMY Story — Born in Kemaman">
+<meta property="og:image" content="assets/og-lumy.svg">
+<meta name="theme-color" content="#EEE6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-solid-header="true">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app-header"></div>
+
+<main id="main">
+  <section class="pagebanner">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">Born in Kemaman</span>
+      <h1>Grace, made worth wearing.</h1>
+      <p>LUMY began with a simple belief: a beautiful tudung should feel as good as it looks. Inspired by the calm confidence of East Coast women, every piece is thoughtfully designed for graceful shaping, lasting comfort and everyday confidence.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap value__grid">
+      <div class="reveal"><div class="value__media" id="storyMedia"></div></div>
+      <div class="reveal">
+        <span class="eyebrow">Our Home</span>
+        <h2 class="section-title">Designed on the East Coast</h2>
+        <p class="section-sub" style="margin-bottom:1rem">Kemaman sits where warm sunlight meets a calm sea — soft sand, natural stone and an unhurried grace. That feeling shapes everything we make: quiet neutrals, gentle movement, and comfort built for Malaysia's weather.</p>
+        <p class="section-sub">We're a small local label with a big belief — that a tudung made in Kemaman can stand proudly beside any established Malaysian name. Premium yang berbaloi: premium that's genuinely worth it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FABRIC GUIDE -->
+  <section class="section value" id="fabric">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="eyebrow">Fabric Guide</span><h2 class="section-title">Know your fabric</h2>
+      <p class="section-sub">Every LUMY fabric is chosen for a reason. Here's how to pick the right one for you.</p></div>
+      <div class="prod-grid" id="fabricGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+    </div>
+  </section>
+
+  <!-- CARE -->
+  <section class="section" id="care">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">Product Care</span>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Caring for your LUMY</h2>
+      <div id="careAcc"></div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="section value" id="delivery">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">Delivery & Returns</span>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Getting your LUMY to you</h2>
+      <div id="deliveryAcc"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">FAQs</span>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Questions, answered</h2>
+      <div id="faqAcc"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section value" id="contact">
+    <div class="wrap" style="max-width:820px;text-align:center">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">We're here to help</h2>
+      <p class="section-sub" style="margin:1rem auto 2rem">Need help choosing a colour or material? Message us on WhatsApp — we reply in Bahasa Melayu or English.</p>
+      <a class="btn btn--wa btn--lg" id="contactWa" target="_blank" rel="noopener"></a>
+      <p class="muted" style="margin-top:2rem">LUMY · Kemaman, Terengganu, Malaysia<br>hello@lumy.com.my · Prices displayed in MYR</p>
+    </div>
+  </section>
+
+  <!-- PRIVACY / TERMS -->
+  <section class="section" id="privacy">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">Privacy</span>
+      <h2 class="section-title" style="margin:.4rem 0 1rem">Privacy Notice</h2>
+      <p class="muted">LUMY collects only the information needed to process your order and improve your experience — name, contact, delivery address and order history. We never sell your data. This is a demonstration storefront; no live data is collected or stored on a server.</p>
+      <div id="terms" style="height:1px"></div>
+      <h2 class="section-title" style="margin:2.5rem 0 1rem">Terms of Service</h2>
+      <p class="muted">Prices are in Malaysian Ringgit (MYR) and include applicable taxes where stated. Product colours may vary slightly between screens and natural light. Limited-edition pieces are made in small batches and may not be restocked. Returns accepted within 7 days on unworn items with tags.</p>
+    </div>
+  </section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+LUMY.ready(function () {
+  const D = LUMY, I = D.I;
+  D.mountChrome("The LUMY Story");
+
+  document.getElementById("storyMedia").innerHTML = [
+    "voile","twill","jersey","satin","chiffon"
+  ].map(n => D.pimg("assets/fabrics/" + n + ".jpg", "LUMY fabric detail")).join("");
+
+  // Fabric guide from product materials
+  const fabrics = [
+    ["Voile","Lightweight & breathable","Structured face-framing that holds shape with minimal ironing. Best for everyday polished looks.",["#C9B9A8","#8A7261"],"assets/fabrics/voile.jpg"],
+    ["Chiffon","Airy with graceful movement","Feather-light with natural texture that drapes and moves. Beautiful for softer, layered styling.",["#D8C7AF","#A6786E"],"assets/fabrics/chiffon.jpg"],
+    ["Satin","Luminous & elevated","A soft matte sheen and fluid fall for majlis and formal moments. Substantial, premium hand-feel.",["#C7B8A6","#6E5A4C"],"assets/fabrics/satin.jpg"],
+    ["Jersey","Soft, stretchy & instant","Slip-on convenience with gentle stretch and full coverage. Ready in seconds for busy mornings.",["#D2C3AE","#9A8875"],"assets/fabrics/jersey.jpg"],
+    ["Twill","Structured with crisp folds","Soft body that folds cleanly — ideal for printed squares and defined shaping.",["#CBB79B","#8C9179"],"assets/fabrics/twill.jpg"],
+  ];
+  document.getElementById("fabricGrid").innerHTML = fabrics.map(([n,t,d,g,img])=>`<article class="guide reveal"><div class="guide__media" style="aspect-ratio:4/3">${img?D.pimg(img,n+" fabric"):D.ph(g,n)}</div><div class="guide__body"><span class="guide__tag">${t}</span><h3>${n}</h3><p class="muted" style="font-size:.9rem">${d}</p></div></article>`).join("");
+
+  const acc = (items,open=0) => items.map(([q,a],i)=>`<details class="accordion" ${i===open?"open":""}><summary>${q} ${I.plus}</summary><div class="accordion__body">${a}</div></details>`).join("");
+
+  document.getElementById("careAcc").innerHTML = acc([
+    ["Washing","Hand wash cold or use a gentle machine cycle inside a laundry bag. Wash printed pieces separately for the first few washes to protect vibrancy."],
+    ["Drying","Hang dry in shade. Avoid direct sun and tumble drying, which can dull colours and shorten fabric life."],
+    ["Ironing","Use a cool iron. For crisp bawal folds, press while slightly damp. Satin and chiffon need little to no ironing — iron on reverse if required."],
+    ["Storing","Store folded flat or loosely rolled to avoid creases. Keep away from prolonged sunlight."],
+  ]);
+
+  document.getElementById("deliveryAcc").innerHTML = acc([
+    ["Delivery within Malaysia","Malaysia-wide delivery in 2–5 working days via trusted couriers. Complimentary shipping on orders above RM150; a flat rate applies below that. <em>Shipping rates and couriers are placeholders until integration is connected.</em>"],
+    ["Order tracking","Once shipped, you'll receive a tracking number by email and WhatsApp. Track anytime from your account. <em>(Demo — tracking is illustrative.)</em>"],
+    ["Returns & exchanges","Easy returns within 7 days on unworn pieces with original tags. Message us on WhatsApp to start a return — we'll guide you through it."],
+    ["International","We're focused on Malaysia for now. Outside Malaysia? WhatsApp us and we'll see what we can do."],
+  ]);
+
+  document.getElementById("faqAcc").innerHTML = acc([
+    ["Is LUMY really made in Kemaman?","Yes — LUMY is designed on the East Coast in Kemaman, Terengganu. It's our home and our point of pride."],
+    ["How do I choose the right fabric?","See our Fabric Guide above, or WhatsApp us your occasion and preference and we'll recommend the best piece."],
+    ["What makes LUMY worth the price?","Considered fabrics, hand-finished edges, colours tuned for Malaysian skin tones, and comfort built for our weather. Premium yang berbaloi."],
+    ["Which payment methods will be available?","FPX online banking, credit/debit card and e-wallets are planned at checkout. <em>Payment integrations are placeholders in this demo.</em>"],
+    ["Do you restock limited editions?","Limited pieces are made in small batches and rarely repeat. Join LUMY for early access to new drops."],
+  ]);
+
+  document.getElementById("contactWa").href = D.waUrl("Hi LUMY, saya perlukan bantuan pilih warna atau material.");
+  document.getElementById("contactWa").innerHTML = I.wa + " Chat with LUMY on WhatsApp";
+
+  D.initReveal();
+  // Smooth-scroll to hash target after chrome mounts
+  if (location.hash) { const el=document.querySelector(location.hash); if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),200); }
+});
+</script>
+</body>
+</html>

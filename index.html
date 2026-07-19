@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMY — Premium Tudung & Scarves, Designed in Kemaman</title>
+<meta name="description" content="LUMY crafts premium Malay tudung and scarves in Kemaman, Terengganu. Breathable voile, satin and chiffon designed for graceful shaping and all-day comfort. Grace, made worth wearing.">
+<link rel="canonical" href="https://www.lumy.com.my/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LUMY — Grace, Made Worth Wearing">
+<meta property="og:description" content="Premium tudung designed in Kemaman for comfort, confidence and effortless elegance.">
+<meta property="og:image" content="assets/og-lumy.svg">
+<meta property="og:site_name" content="LUMY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2F2823">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"LUMY","url":"https://www.lumy.com.my/","description":"Premium Malay tudung and scarves designed in Kemaman, Terengganu.","address":{"@type":"PostalAddress","addressLocality":"Kemaman","addressRegion":"Terengganu","addressCountry":"MY"},"sameAs":["https://instagram.com/lumyofficial","https://tiktok.com/@lumyofficial"]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app-header"></div>
+
+<main id="main">
+
+  <!-- 3. HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy reveal">
+        <span class="hero__marker">New Collection · The Kemaman Edit</span>
+        <h1>Grace That<br>Feels Like <em>You.</em></h1>
+        <p class="hero__lede">Beautifully considered tudung designed in Kemaman for comfort, confidence and effortless elegance.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="shop.html?collection=kemaman">Discover The Kemaman Edit</a>
+          <a class="btn btn--ghost btn--lg" href="shop.html?sort=best">Shop Bestsellers</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><b>100%</b><span>Designed in Kemaman</span></div>
+          <div class="hero__stat"><b>7-Day</b><span>Easy Returns</span></div>
+          <div class="hero__stat"><b>Free</b><span>Delivery over RM150</span></div>
+        </div>
+      </div>
+      <div class="hero__media reveal" id="heroMedia"></div>
+    </div>
+  </section>
+
+  <!-- 4. TRUST STRIP -->
+  <section class="trust" aria-label="Why shop with LUMY">
+    <div class="trust__grid" id="trustGrid"></div>
+  </section>
+
+  <!-- 4.5 JUST ARRIVED / NEW IN -->
+  <section class="section newin" id="newIn" aria-label="New arrivals"></section>
+
+  <!-- 5. SIGNATURE COLLECTION -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Kemaman Edit</span>
+        <h2 class="section-title">Quiet shades, effortless drapes</h2>
+        <p class="section-sub">Inspired by the warmth of our coastal home — a curated edit of the pieces LUMY women reach for first.</p>
+      </div>
+      <div class="prod-grid" id="signatureGrid"></div>
+      <div class="center" style="margin-top:2.5rem"><a class="link-underline" href="shop.html">View all pieces <span></span></a></div>
+    </div>
+  </section>
+
+  <!-- 6. WHY IT IS WORTH IT -->
+  <section class="section value">
+    <div class="wrap value__grid">
+      <div class="reveal">
+        <div class="value__media" id="valueMedia"></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Premium yang berbaloi</span>
+        <h2 class="section-title">Made to Feel Different</h2>
+        <p class="section-sub">The difference is in the details you feel all day — not in the price tag. Here's what goes into every LUMY piece.</p>
+        <div class="value__list" id="valueList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SHOP BY MOMENT -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Shop by Moment</span>
+        <h2 class="section-title">Dressed for every part of your day</h2>
+      </div>
+      <div class="moments" id="momentsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8. BESTSELLERS -->
+  <section class="section value">
+    <div class="wrap">
+      <div class="carousel-head section-head reveal" style="max-width:none;width:100%">
+        <div>
+          <span class="eyebrow">Loved by LUMY Women</span>
+          <h2 class="section-title">Bestsellers</h2>
+        </div>
+        <div class="carousel__nav">
+          <button class="carousel__btn" id="bsPrev" aria-label="Previous"></button>
+          <button class="carousel__btn" id="bsNext" aria-label="Next"></button>
+        </div>
+      </div>
+      <div class="carousel"><div class="carousel__track" id="bestsellerTrack"></div></div>
+    </div>
+  </section>
+
+  <!-- 9. BRAND STORY -->
+  <section class="section story">
+    <div class="wrap story__grid">
+      <div class="reveal">
+        <span class="eyebrow">Born in Kemaman</span>
+        <h2>A tudung should feel as good as it looks.</h2>
+        <p>LUMY began with a simple belief: a beautiful tudung should feel as good as it looks. Inspired by the calm confidence of East Coast women, every piece is thoughtfully designed for graceful shaping, lasting comfort and everyday confidence.</p>
+        <a class="btn btn--light btn--lg" href="story.html">Meet LUMY</a>
+      </div>
+      <div class="reveal"><div class="story__media" id="storyMedia"></div></div>
+    </div>
+  </section>
+
+  <!-- 10. SHAREABLE STYLING -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Your LUMY, Your Way</span>
+        <h2 class="section-title">Styling you'll want to share</h2>
+        <p class="section-sub">Short, save-worthy guides for shaping, layering and finding your best neutral.</p>
+      </div>
+      <div class="guides" id="guidesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 11. UGC -->
+  <section class="section value">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Seen in LUMY</span>
+        <h2 class="section-title">Tag @lumyofficial · #LUMYKemaman</h2>
+        <p class="section-sub">A glimpse of the LUMY community. <em>Sample gallery — real customer photos will appear here at launch.</em></p>
+      </div>
+      <div class="ugc-grid reveal" id="ugcGrid"></div>
+    </div>
+  </section>
+
+  <!-- 13. NEWSLETTER -->
+  <section class="section newsletter">
+    <div class="wrap">
+      <div class="newsletter__box reveal">
+        <span class="eyebrow" style="color:var(--champagne)">Enter the World of LUMY</span>
+        <h2>Join for early access & private launches</h2>
+        <p>Be first to shop new collections, limited editions and styling inspiration — plus quiet perks reserved for the LUMY community.</p>
+        <form class="newsletter__form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="nlEmail">Email address</label>
+          <input id="nlEmail" type="email" placeholder="Your email address" required autocomplete="email">
+          <button class="btn btn--light btn--lg" type="submit">Join LUMY</button>
+        </form>
+        <p class="newsletter__note" id="nlNote">Exclusivity, not constant discounting. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+LUMY.ready(function () {
+  const D = LUMY, I = D.I;
+  D.mountChrome("");
+
+  // Hero media
+  document.getElementById("heroMedia").innerHTML =
+    D.pimg("assets/products/seri-bawal.jpg", "LUMY Seri Bawal — The Kemaman Edit", "hero__main") +
+    `<div class="hero__card hero__card--fabric">${D.pimg("assets/fabrics/voile.jpg", "Premium voile fabric detail")}</div>` +
+    `<div class="hero__card hero__card--style">${D.pimg("assets/products/cahaya-satin.jpg", "Styled LUMY satin look")}</div>` +
+    `<div class="hero__panel"><b>Grace, Made Worth Wearing</b><p>Premium voile that holds its shape around the face while staying breathable for Malaysia's weather.</p></div>`;
+
+  // Trust strip
+  const trust = [[I.pin,"Designed in Kemaman"],[I.truck,"Malaysia-Wide Delivery"],[I.shield,"Secure Checkout"],[I.refresh,"Easy 7-Day Returns"]];
+  document.getElementById("trustGrid").innerHTML = trust.map(([ic,t]) => `<div class="trust__item">${ic}<span>${t}</span></div>`).join("");
+
+  // Just Arrived feature banner (config-driven from LUMY.FEATURE)
+  const feat = D.FEATURE, newIn = document.getElementById("newIn");
+  if (feat && newIn) {
+    const picks = (feat.productIds || [])
+      .map(id => D.PRODUCTS.find(p => p.id === id)).filter(Boolean).slice(0, 3);
+    const tile = (p, lead) => {
+      const media = p.images && p.images[0] ? D.pimg(p.images[0], p.name) : D.ph(p.grad, p.name);
+      return `<a class="newin__pc${lead ? " newin__pc--lead" : ""}" href="product.html?id=${p.id}">
+        ${media}
+        ${p.badge === "New" ? `<span class="newin__tag">New</span>` : ""}
+        <span class="newin__pcname">${p.name.replace(/^LUMY /, "")}</span>
+      </a>`;
+    };
+    newIn.innerHTML = `<div class="wrap newin__grid">
+      <div class="newin__copy reveal">
+        <span class="eyebrow">${feat.eyebrow}</span>
+        <h2 class="section-title newin__title">${feat.title}</h2>
+        <p class="newin__text">${feat.text}</p>
+        <a class="btn btn--primary btn--lg" href="${feat.ctaHref}">${feat.ctaLabel}</a>
+        ${feat.note ? `<p class="newin__note">${feat.note}</p>` : ""}
+      </div>
+      <div class="newin__media reveal">${picks.map((p, i) => tile(p, i === 0)).join("")}</div>
+    </div>`;
+  }
+
+  // Signature (first 4)
+  document.getElementById("signatureGrid").innerHTML = D.PRODUCTS.slice(0,4).map(D.card).join("");
+
+  // Value media + list
+  document.getElementById("valueMedia").innerHTML = [
+    ["assets/fabrics/satin.jpg","Drape"],["assets/fabrics/twill.jpg","Weave"],["assets/fabrics/jersey.jpg","Stitch"],
+    ["assets/fabrics/chiffon.jpg","Edge"],["assets/fabrics/voile.jpg","Fold"]
+  ].map(([src,l]) => D.pimg(src, l + " detail")).join("");
+  const val = [
+    [I.feather,"Easy to shape","Structured yet soft — folds hold without a fight, and stay put through the day."],
+    [I.sun,"Breathable in Malaysian weather","Fabrics chosen for airflow, so you stay cool from morning meetings to evening majlis."],
+    [I.leaf,"Comfortable for long wear","No itch, no heaviness. Weights tuned for hours of effortless wear."],
+    [I.scissors,"Carefully finished edges","Hand-finished baby seams and rolled hems — the detail you feel, not just see."],
+    [I.palette,"Colours for Malaysian skin tones","Neutrals curated to flatter, photographed in natural coastal light."],
+  ];
+  document.getElementById("valueList").innerHTML = val.map(([ic,t,d]) => `<div class="value__item">${ic}<div><b>${t}</b><p>${d}</p></div></div>`).join("");
+
+  // Moments
+  document.getElementById("momentsGrid").innerHTML = D.MOMENTS.map(m =>
+    `<a class="moment reveal" href="shop.html?occasion=${encodeURIComponent(m.occasion)}">${m.img ? D.pimg(m.img, m.title) : D.ph(m.grad,"",""," ")}<div class="moment__label"><b>${m.title}</b><span>${m.sub}</span></div></a>`
+  ).join("");
+
+  // Bestsellers carousel
+  const best = D.PRODUCTS.filter(p => p.badge === "Bestseller").concat(D.PRODUCTS).slice(0,8);
+  const track = document.getElementById("bestsellerTrack");
+  track.innerHTML = best.map(D.card).join("");
+  const step = () => Math.min(track.clientWidth * 0.8, 320);
+  document.getElementById("bsNext").innerHTML = I.right;
+  document.getElementById("bsPrev").innerHTML = I.left;
+  document.getElementById("bsNext").onclick = () => track.scrollBy({left: step(), behavior:"smooth"});
+  document.getElementById("bsPrev").onclick = () => track.scrollBy({left:-step(), behavior:"smooth"});
+
+  // Story media
+  document.getElementById("storyMedia").innerHTML =
+    D.pimg("assets/products/mutiara-chiffon.jpg", "LUMY — designed in Kemaman") +
+    D.pimg("assets/fabrics/chiffon.jpg", "Chiffon fabric detail", "ph--sm");
+
+  // Guides
+  document.getElementById("guidesGrid").innerHTML = D.GUIDES.map(g => {
+    const url = location.origin + location.pathname.replace(/[^/]*$/,"") + "story.html#" + g.id;
+    return `<article class="guide reveal">
+      <div class="guide__media">${g.img ? D.pimg(g.img, g.title) : D.ph(g.grad, g.title)}</div>
+      <div class="guide__body">
+        <span class="guide__tag">${g.tag}</span>
+        <h3>${g.title}</h3>
+        <div class="guide__actions">
+          <button class="chip" data-share="${url}" data-title="${g.title}">${I.share} Share</button>
+          <button class="chip" data-copy="${url}">${I.link} Copy</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  // UGC — sample gallery using LUMY imagery until real customer photos arrive
+  document.getElementById("ugcGrid").innerHTML = [
+    "seri-bawal","bayu-shawl","cahaya-satin","damai-instant",
+    "mutiara-chiffon","permata-bawal","pesisir-square","senja-instant"
+  ].map(n => D.pimg("assets/products/" + n + ".jpg", "")).join("");
+
+  // Newsletter (client-side only — no backend connected)
+  document.getElementById("newsletterForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = document.getElementById("nlEmail");
+    if (!email.value || !email.checkValidity()) { email.focus(); return; }
+    document.getElementById("nlNote").textContent = "Welcome to LUMY — check your inbox soon. (Demo: not yet connected to a mailing list.)";
+    this.reset();
+  });
+
+  D.initReveal();
+});
+</script>
+</body>
+</html>
